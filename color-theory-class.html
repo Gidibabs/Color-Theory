@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Theory — GIDIBABS Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow: #F5C518;
+    --dark-green: #0D3B2E;
+    --mid-green: #1A5C42;
+    --red: #D12B2B;
+    --white: #FAFAF5;
+    --off-white: #F0EFE6;
+    --dark: #141410;
+    --dark2: #1E1E18;
+    --gold: #C8922A;
+    --light-gray: #E8E7DF;
+    --text-muted: #6B6B5E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--dark);
+    border-bottom: 1px solid rgba(245,197,24,0.2);
+    padding: 0.75rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 2px;
+    color: var(--yellow);
+  }
+  .nav-links {
+    display: flex; gap: 0.3rem; list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; color: rgba(250,250,245,0.6);
+    text-decoration: none; padding: 0.3rem 0.6rem;
+    border-radius: 3px; transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--yellow); color: var(--dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark2);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(245,197,24,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--yellow);
+    border: 1px solid var(--yellow); padding: 0.3rem 0.8rem;
+    border-radius: 2px; margin-bottom: 1.5rem; width: fit-content;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.9; letter-spacing: 2px;
+    color: var(--white);
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero-sub {
+    font-size: 1.15rem; color: rgba(250,250,245,0.65);
+    max-width: 520px; margin: 1.5rem 0 2.5rem;
+    font-style: italic;
+  }
+  .hero-modules {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+  }
+  .hero-chip {
+    font-size: 0.75rem; font-weight: 500;
+    background: rgba(245,197,24,0.1);
+    border: 1px solid rgba(245,197,24,0.3);
+    color: var(--yellow); padding: 0.4rem 0.9rem;
+    border-radius: 100px; letter-spacing: 0.5px;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .hero-chip:hover { background: var(--yellow); color: var(--dark); }
+  .hero-color-bar {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 28px;
+    display: flex; flex-direction: column;
+  }
+  .hero-color-bar div { flex: 1; }
+
+  /* SECTION BASE */
+  section {
+    padding: 6rem 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  section.light {
+    background: var(--off-white); color: var(--dark);
+  }
+  section.yellow-bg {
+    background: var(--yellow); color: var(--dark);
+  }
+  section.green-bg {
+    background: var(--dark-green); color: var(--white);
+  }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  section.light .section-label { color: var(--mid-green); }
+  section:not(.light):not(.yellow-bg) .section-label { color: var(--yellow); }
+  section.yellow-bg .section-label { color: var(--dark-green); }
+  .section-label::before {
+    content: ''; display: inline-block;
+    width: 20px; height: 2px; background: currentColor;
+  }
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 700; line-height: 1.05;
+    margin-bottom: 0.4rem;
+  }
+  .section-title em {
+    font-style: italic; font-weight: 400;
+    color: var(--gold);
+  }
+  section.yellow-bg .section-title { color: var(--dark); }
+  section.yellow-bg .section-title em { color: var(--dark-green); }
+  section.light .section-title em { color: var(--mid-green); }
+  .section-intro {
+    font-size: 1rem; max-width: 560px;
+    line-height: 1.7; margin-bottom: 3rem;
+  }
+  section.light .section-intro { color: #3a3a30; }
+  section:not(.light):not(.yellow-bg) .section-intro { color: rgba(250,250,245,0.65); }
+  section.yellow-bg .section-intro { color: rgba(20,20,16,0.75); }
+
+  /* GRID LAYOUTS */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  @media(max-width: 800px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    nav { padding: 0.75rem 1rem; }
+  }
+
+  /* CONCEPT CARD */
+  .concept-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .concept-card:hover { border-color: var(--yellow); }
+  section.light .concept-card {
+    background: var(--white);
+    border-color: rgba(0,0,0,0.08);
+  }
+  section.light .concept-card:hover { border-color: var(--dark-green); }
+  section.yellow-bg .concept-card {
+    background: rgba(255,255,255,0.25);
+    border-color: rgba(0,0,0,0.12);
+  }
+  .concept-card .card-icon {
+    width: 40px; height: 40px; border-radius: 6px;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .concept-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
+    margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .concept-card p { font-size: 0.88rem; line-height: 1.65; }
+  section.light .concept-card p { color: #4a4a3e; }
+  section:not(.light) .concept-card p { color: rgba(250,250,245,0.65); }
+
+  /* COLOR WHEEL INTERACTIVE */
+  #color-wheel-wrap {
+    display: flex; gap: 3rem; align-items: flex-start; flex-wrap: wrap;
+  }
+  #wheel-canvas-container {
+    position: relative; width: 280px; height: 280px;
+    flex-shrink: 0;
+  }
+  #wheel-canvas { border-radius: 50%; cursor: crosshair; }
+  #wheel-info { flex: 1; min-width: 260px; }
+  .harmony-btn {
+    display: inline-block; margin: 0.3rem 0.3rem 0.3rem 0;
+    padding: 0.45rem 1rem; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent; color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; letter-spacing: 0.3px;
+  }
+  .harmony-btn:hover, .harmony-btn.active {
+    background: var(--yellow); color: var(--dark);
+    border-color: var(--yellow);
+  }
+  #harmony-swatches {
+    display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;
+  }
+  .swatch-box {
+    width: 50px; height: 50px; border-radius: 6px;
+    border: 2px solid rgba(255,255,255,0.1);
+    position: relative;
+  }
+  .swatch-box span {
+    position: absolute; bottom: -22px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem; white-space: nowrap;
+    color: rgba(250,250,245,0.5);
+  }
+
+  /* HSB SLIDERS */
+  .hsb-row {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem;
+  }
+  .hsb-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; width: 30px;
+    color: rgba(250,250,245,0.6);
+  }
+  .hsb-slider { flex: 1; accent-color: var(--yellow); }
+  .hsb-val {
+    font-size: 0.8rem; font-weight: 500; width: 35px; text-align: right;
+  }
+  #color-preview-box {
+    width: 100%; height: 100px; border-radius: 8px;
+    margin-bottom: 1rem; transition: background 0.15s;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  #color-preview-hex {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  /* PSYCHOLOGY TABLE */
+  .psych-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media(max-width:700px) { .psych-grid { grid-template-columns: 1fr 1fr; } }
+  .psych-card {
+    border-radius: 8px; padding: 1.25rem;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+  .psych-card:hover { transform: translateY(-4px); }
+  .psych-card .p-color-bar {
+    width: 100%; height: 8px; border-radius: 4px; margin-bottom: 1rem;
+  }
+  .psych-card h4 {
+    font-family: 'Oswald', sans-serif; font-size: 1rem;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+  }
+  .psych-card .trigger { font-size: 0.78rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .psych-card .industry { font-size: 0.75rem; opacity: 0.7; }
+  .psych-card .risk {
+    font-size: 0.7rem; margin-top: 0.5rem;
+    padding: 0.2rem 0.5rem; border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* TINTS / SHADES */
+  .shade-row { margin-bottom: 1.5rem; }
+  .shade-row-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 0.5rem; color: rgba(250,250,245,0.6);
+  }
+  .shade-strip {
+    display: flex; gap: 0; border-radius: 6px; overflow: hidden;
+    height: 60px;
+  }
+  .shade-stop {
+    flex: 1; position: relative; transition: flex 0.3s;
+    cursor: pointer;
+  }
+  .shade-stop:hover { flex: 2.5; }
+  .shade-stop span {
+    position: absolute; bottom: 6px; left: 6px;
+    font-size: 0.6rem; font-weight: 500; opacity: 0;
+    transition: opacity 0.2s; letter-spacing: 0.5px;
+  }
+  .shade-stop:hover span { opacity: 1; }
+
+  /* 60-30-10 */
+  .rule-viz {
+    display: flex; gap: 1rem; align-items: stretch;
+    min-height: 180px; border-radius: 10px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .rule-block {
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 1rem;
+    transition: flex 0.4s ease;
+  }
+  .rule-block .pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; line-height: 1;
+  }
+  .rule-block .role {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; margin-top: 0.25rem;
+    opacity: 0.8;
+  }
+
+  /* GRADIENTS */
+  .gradient-gallery {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  }
+  @media(max-width:700px) { .gradient-gallery { grid-template-columns: 1fr; } }
+  .gradient-card {
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer; transition: transform 0.2s;
+  }
+  .gradient-card:hover { transform: scale(1.02); }
+  .gradient-preview {
+    height: 100px;
+  }
+  .gradient-info {
+    padding: 0.75rem;
+    background: var(--dark2);
+  }
+  .gradient-info h4 {
+    font-family: 'Oswald', sans-serif; font-size: 0.9rem;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 0.2rem;
+  }
+  .gradient-info p { font-size: 0.75rem; color: rgba(250,250,245,0.5); }
+
+  /* GOOD VS BAD */
+  .compare-pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;
+  }
+  .compare-side {
+    border-radius: 10px; overflow: hidden;
+    border: 2px solid transparent;
+  }
+  .compare-side.bad { border-color: #D12B2B; }
+  .compare-side.good { border-color: #2E9E5C; }
+  .compare-header {
+    padding: 0.5rem 1rem;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .compare-side.bad .compare-header { background: #D12B2B; color: #fff; }
+  .compare-side.good .compare-header { background: #2E9E5C; color: #fff; }
+  .compare-content { padding: 1.25rem; }
+  section.light .compare-content { background: var(--white); }
+  section:not(.light) .compare-content { background: var(--dark2); }
+
+  /* GAMES SECTION */
+  .game-card {
+    background: var(--white); color: var(--dark);
+    border-radius: 10px; padding: 1.5rem;
+    border-bottom: 4px solid var(--yellow);
+    text-decoration: none; display: block;
+    transition: transform 0.2s;
+  }
+  .game-card:hover { transform: translateY(-4px); }
+  .game-card h3 {
+    font-family: 'Oswald', sans-serif; font-size: 1.1rem;
+    font-weight: 600; text-transform: uppercase; margin-bottom: 0.4rem;
+  }
+  .game-card p { font-size: 0.85rem; color: #4a4a3e; line-height: 1.6; }
+  .game-card .game-tag {
+    display: inline-block; margin-top: 0.75rem;
+    font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 600; color: var(--mid-green);
+    border: 1px solid var(--mid-green); padding: 0.2rem 0.5rem; border-radius: 3px;
+  }
+
+  /* QUIZ */
+  .quiz-box {
+    background: var(--dark2);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 10px; padding: 2rem;
+    max-width: 600px; margin: 0 auto;
+  }
+  #quiz-question {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; padding: 0.75rem 1rem;
+    font-size: 0.88rem; cursor: pointer;
+    transition: all 0.2s; color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--yellow); background: rgba(245,197,24,0.08); }
+  .quiz-opt.correct { border-color: #2E9E5C; background: rgba(46,158,92,0.15); }
+  .quiz-opt.wrong { border-color: var(--red); background: rgba(209,43,43,0.15); }
+  #quiz-feedback {
+    margin-top: 1rem; font-size: 0.9rem; min-height: 1.5rem;
+    font-style: italic; color: rgba(250,250,245,0.7);
+  }
+  #quiz-score {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+    color: var(--yellow); margin-top: 1rem;
+  }
+  #next-btn {
+    margin-top: 1.25rem; padding: 0.6rem 1.5rem;
+    background: var(--yellow); color: var(--dark);
+    border: none; border-radius: 5px; cursor: pointer;
+    font-family: 'Oswald', sans-serif; font-size: 1rem;
+    font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    display: none;
+  }
+
+  /* ASSIGNMENT BOX */
+  .assignment-box {
+    background: var(--dark);
+    border: 1px solid rgba(245,197,24,0.3);
+    border-left: 4px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    padding: 1.5rem 2rem; margin-bottom: 1.5rem;
+  }
+  .assignment-box h3 {
+    font-family: 'Oswald', sans-serif; font-size: 1rem;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--yellow); margin-bottom: 0.5rem;
+  }
+  .assignment-box ul {
+    list-style: none; padding: 0;
+  }
+  .assignment-box ul li {
+    font-size: 0.9rem; padding: 0.3rem 0;
+    color: rgba(250,250,245,0.8);
+    padding-left: 1.2rem; position: relative;
+  }
+  .assignment-box ul li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--yellow);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(245,197,24,0.2);
+    padding: 2.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .f-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem; letter-spacing: 2px; color: var(--yellow);
+  }
+  footer p { font-size: 0.8rem; color: rgba(250,250,245,0.4); }
+
+  /* DIVIDER */
+  .big-divider {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 4px; overflow: hidden;
+    white-space: nowrap; padding: 1rem 0;
+    pointer-events: none;
+  }
+  section.yellow-bg .big-divider { color: rgba(0,0,0,0.07); }
+
+  /* INTERACTIVE MIXER */
+  #mixer-result {
+    height: 120px; border-radius: 8px; margin: 1rem 0;
+    transition: background 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px;
+  }
+  .color-mixer-row {
+    display: flex; gap: 1rem; align-items: center; margin-bottom: 0.75rem;
+  }
+  .color-picker-input {
+    width: 50px; height: 50px; border-radius: 8px;
+    border: none; cursor: pointer; padding: 0;
+  }
+  .color-picker-label {
+    font-size: 0.8rem; font-weight: 500;
+    color: rgba(250,250,245,0.6); flex: 1;
+  }
+
+  /* TAGS */
+  .tag {
+    display: inline-block; font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.2rem 0.6rem; border-radius: 3px; margin: 0.2rem;
+  }
+  .tag-green { background: rgba(46,158,92,0.15); color: #2E9E5C; border: 1px solid #2E9E5C; }
+  .tag-red { background: rgba(209,43,43,0.15); color: #D12B2B; border: 1px solid #D12B2B; }
+  .tag-yellow { background: rgba(245,197,24,0.15); color: var(--yellow); border: 1px solid var(--yellow); }
+
+  /* RULE HIGHLIGHT */
+  .rule-highlight {
+    background: rgba(245,197,24,0.08);
+    border: 1px solid rgba(245,197,24,0.25);
+    border-radius: 8px; padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .rule-highlight h4 {
+    font-family: 'Oswald', sans-serif; font-size: 0.85rem;
+    font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--yellow); margin-bottom: 0.4rem;
+  }
+  .rule-highlight p { font-size: 0.9rem; color: rgba(250,250,245,0.75); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GIDIBABS · Color Theory</div>
+  <ul class="nav-links">
+    <li><a href="#basics">Basics</a></li>
+    <li><a href="#psychology">Psychology</a></li>
+    <li><a href="#harmonies">Harmonies</a></li>
+    <li><a href="#shades">Tints & Shades</a></li>
+    <li><a href="#rules">60-30-10</a></li>
+    <li><a href="#gradients">Gradients</a></li>
+    <li><a href="#good-bad">Good vs Bad</a></li>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-color-bar">
+    <div style="background:#D12B2B"></div>
+    <div style="background:#E05C2A"></div>
+    <div style="background:#F5C518"></div>
+    <div style="background:#2E9E5C"></div>
+    <div style="background:#1A5F9E"></div>
+    <div style="background:#6B3DBD"></div>
+    <div style="background:#C3417E"></div>
+  </div>
+  <div class="hero-tag">Phase 1 · Visual Thinking · Color Module</div>
+  <h1>COLOR<br><span>THEORY</span></h1>
+  <p class="hero-sub">Color is not decoration. It is communication, emotion, and hierarchy — all at once.</p>
+  <div class="hero-modules">
+    <a href="#basics" class="hero-chip">The Basics</a>
+    <a href="#psychology" class="hero-chip">Psychology</a>
+    <a href="#harmonies" class="hero-chip">Color Harmonies</a>
+    <a href="#shades" class="hero-chip">Tints & Shades</a>
+    <a href="#rules" class="hero-chip">60-30-10 Rule</a>
+    <a href="#gradients" class="hero-chip">Gradients</a>
+    <a href="#good-bad" class="hero-chip">Good vs Bad</a>
+    <a href="#games" class="hero-chip">Games to Play</a>
+    <a href="#quiz" class="hero-chip">Quick Quiz</a>
+  </div>
+</section>
+
+<!-- SECTION 1: THE BASICS -->
+<section id="basics">
+  <div class="section-label">Module 01</div>
+  <h2 class="section-title">The <em>Science</em> Behind Color</h2>
+  <p class="section-intro">Before you pick colors, understand what they actually are. Color is physics — and designers who understand the physics make better decisions.</p>
+
+  <div class="big-divider">RGB — CMYK — HUE — SATURATION — VALUE</div>
+
+  <div class="grid-3" style="margin-bottom:2.5rem;">
+    <div class="concept-card">
+      <div class="card-icon" style="background:rgba(0,120,255,0.12);">🖥</div>
+      <h3>RGB — Screen Color</h3>
+      <p>Red + Green + Blue mixed as <strong>light</strong>. Combines to white. Used for screens, phones, social media. The color space you'll use 90% of the time as a designer.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon" style="background:rgba(209,43,43,0.12);">🖨</div>
+      <h3>CMYK — Print Color</h3>
+      <p>Cyan + Magenta + Yellow + Key (Black) mixed as <strong>ink</strong>. Subtracts light. For brochures, flyers, packaging. Colors appear more muted than on screen.</p>
+    </div>
+    <div class="concept-card">
+      <div class="card-icon" style="background:rgba(245,197,24,0.12);">⚠</div>
+      <h3>The Critical Rule</h3>
+      <p>Always convert RGB to CMYK before printing. What you see on screen will NOT match what prints. Always preview in CMYK before you send to press.</p>
+    </div>
+  </div>
+
+  <!-- HSB INTERACTIVE -->
+  <h3 style="font-family:'Oswald',sans-serif; font-size:1.3rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--yellow); margin-bottom:1rem;">🎛 Interactive: Understand Hue, Saturation & Value</h3>
+  <p style="font-size:0.9rem; color:rgba(250,250,245,0.6); margin-bottom:1.5rem;">Drag the sliders. Watch what changes. These 3 things control every color decision you make.</p>
+
+  <div id="hsb-demo" style="max-width:500px;">
+    <div id="color-preview-box"></div>
+    <p id="color-preview-hex"></p>
+    <div style="margin-top:1rem;">
+      <div class="hsb-row">
+        <span class="hsb-label">HUE</span>
+        <input class="hsb-slider" type="range" id="hue-slider" min="0" max="360" value="210">
+        <span class="hsb-val" id="hue-val">210°</span>
+      </div>
+      <p style="font-size:0.75rem; color:rgba(250,250,245,0.4); margin:-0.3rem 0 0.75rem 46px;">The pure color identity — which family it belongs to (red, blue, green…)</p>
+      <div class="hsb-row">
+        <span class="hsb-label">SAT</span>
+        <input class="hsb-slider" type="range" id="sat-slider" min="0" max="100" value="75">
+        <span class="hsb-val" id="sat-val">75%</span>
+      </div>
+      <p style="font-size:0.75rem; color:rgba(250,250,245,0.4); margin:-0.3rem 0 0.75rem 46px;">How vivid or washed out. 100% = neon. 0% = gray.</p>
+      <div class="hsb-row">
+        <span class="hsb-label">VAL</span>
+        <input class="hsb-slider" type="range" id="val-slider" min="0" max="100" value="85">
+        <span class="hsb-val" id="val-val">85%</span>
+      </div>
+      <p style="font-size:0.75rem; color:rgba(250,250,245,0.4); margin:-0.3rem 0 0.75rem 46px;">Brightness. 100% = pure color. 0% = always black.</p>
+    </div>
+    <div class="rule-highlight">
+      <h4>Designer's Note on Value</h4>
+      <p>Value (lightness vs darkness) is the MOST important variable. It controls contrast, readability, and whether anyone can understand your design. Get this wrong and nothing else matters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: COLOR PSYCHOLOGY -->
+<section id="psychology" class="light">
+  <div class="section-label">Module 02</div>
+  <h2 class="section-title">Color <em>Psychology</em></h2>
+  <p class="section-intro" style="color:#3a3a30;">Colors are not just visual — they trigger emotional and behavioral responses before people consciously think about it. This is why big brands protect their colors like currency.</p>
+
+  <div class="psych-grid">
+    <div class="psych-card" style="background:#FEECEC;">
+      <div class="p-color-bar" style="background:#D12B2B;"></div>
+      <h4 style="color:#8B1A1A;">Red</h4>
+      <p class="trigger" style="color:#D12B2B;">Urgency · Passion · Energy</p>
+      <p class="industry" style="color:#5a2020;">Flash sales, fast food, warnings, CTAs</p>
+      <span class="risk tag tag-red">Risk: Aggression if overused</span>
+    </div>
+    <div class="psych-card" style="background:#EAF2FB;">
+      <div class="p-color-bar" style="background:#1A5EA3;"></div>
+      <h4 style="color:#0D3B6B;">Blue</h4>
+      <p class="trigger" style="color:#1A5EA3;">Trust · Reliability · Calm</p>
+      <p class="industry" style="color:#1a3a5a;">Banking, tech, healthcare, governments</p>
+      <span class="risk tag tag-red">Risk: Coldness, distance</span>
+    </div>
+    <div class="psych-card" style="background:#FFFBEA;">
+      <div class="p-color-bar" style="background:#D4A017;"></div>
+      <h4 style="color:#7A5500;">Yellow</h4>
+      <p class="trigger" style="color:#B08010;">Optimism · Youth · Action</p>
+      <p class="industry" style="color:#6a5010;">Logistics, children's brands, warnings</p>
+      <span class="risk tag tag-red">Risk: Eye fatigue at full saturation</span>
+    </div>
+    <div class="psych-card" style="background:#EAF7EE;">
+      <div class="p-color-bar" style="background:#2E7D46;"></div>
+      <h4 style="color:#1A4A28;">Green</h4>
+      <p class="trigger" style="color:#2E7D46;">Growth · Wellness · Balance</p>
+      <p class="industry" style="color:#1a4020;">Sustainability, finance, health brands</p>
+      <span class="risk tag tag-red">Risk: Blandness if too muted</span>
+    </div>
+    <div class="psych-card" style="background:#F5EDF7;">
+      <div class="p-color-bar" style="background:#7B3FA0;"></div>
+      <h4 style="color:#4A1A6B;">Purple</h4>
+      <p class="trigger" style="color:#7B3FA0;">Luxury · Creativity · Wisdom</p>
+      <p class="industry" style="color:#3a1a5a;">Beauty, premium brands, spirituality</p>
+      <span class="risk tag tag-red">Risk: Can feel cheap if wrong shade</span>
+    </div>
+    <div class="psych-card" style="background:#FFF4EA;">
+      <div class="p-color-bar" style="background:#C85A1A;"></div>
+      <h4 style="color:#7A3010;">Orange</h4>
+      <p class="trigger" style="color:#C85A1A;">Enthusiasm · Warmth · Creativity</p>
+      <p class="industry" style="color:#6a2a10;">Food, sports, youthful brands</p>
+      <span class="risk tag tag-red">Risk: Tacky if too saturated</span>
+    </div>
+    <div class="psych-card" style="background:#111111; color:#fff;">
+      <div class="p-color-bar" style="background:#444;"></div>
+      <h4 style="color:#f0f0f0;">Black</h4>
+      <p class="trigger" style="color:#999;">Power · Elegance · Luxury</p>
+      <p class="industry" style="color:#777;">High fashion, premium tech, editorial</p>
+      <span class="risk tag" style="border:1px solid #555; color:#999;">Risk: Uninviting heaviness</span>
+    </div>
+    <div class="psych-card" style="background:#F7F7F2; border:1px solid #ddd;">
+      <div class="p-color-bar" style="background:#AAAAAA;"></div>
+      <h4 style="color:#2a2a2a;">White</h4>
+      <p class="trigger" style="color:#555;">Purity · Minimalism · Clarity</p>
+      <p class="industry" style="color:#777;">Modern tech, medical, luxury spaces</p>
+      <span class="risk tag tag-red">Risk: Clinical sterility</span>
+    </div>
+    <div class="psych-card" style="background:#FFF0F5;">
+      <div class="p-color-bar" style="background:#C43F72;"></div>
+      <h4 style="color:#7A1A40;">Pink</h4>
+      <p class="trigger" style="color:#C43F72;">Playfulness · Romance · Empathy</p>
+      <p class="industry" style="color:#6a1a38;">Beauty, fashion, wellness, Gen Z</p>
+      <span class="risk tag tag-red">Risk: Exclusion if used narrowly</span>
+    </div>
+  </div>
+
+  <div class="rule-highlight" style="background:rgba(13,59,46,0.06); border-color:rgba(13,59,46,0.2); margin-top:2rem;">
+    <h4 style="color:var(--mid-green);">Nigerian Context Reminder</h4>
+    <p style="color:#3a3a30;">Color psychology is not 100% universal. In some cultures, white = mourning. In many African contexts, bright warm tones = celebration and status. Always consider your audience's cultural lens before applying Western color psychology rules blindly.</p>
+  </div>
+</section>
+
+<!-- SECTION 3: COLOR HARMONIES + WHEEL -->
+<section id="harmonies">
+  <div class="section-label">Module 03</div>
+  <h2 class="section-title">Color <em>Harmonies</em></h2>
+  <p class="section-intro">These are the formulas designers use to combine colors that always look good together. The color wheel is not decoration — it's a math tool.</p>
+
+  <div id="color-wheel-wrap">
+    <div id="wheel-canvas-container">
+      <canvas id="wheel-canvas" width="280" height="280"></canvas>
+    </div>
+    <div id="wheel-info">
+      <p style="font-size:0.8rem; color:rgba(250,250,245,0.5); margin-bottom:1rem;">Click the color wheel to pick a base color. Then choose a harmony type.</p>
+      <div>
+        <button class="harmony-btn active" onclick="setHarmony('mono')">Monochromatic</button>
+        <button class="harmony-btn" onclick="setHarmony('analogous')">Analogous</button>
+        <button class="harmony-btn" onclick="setHarmony('complementary')">Complementary</button>
+        <button class="harmony-btn" onclick="setHarmony('split')">Split-Comp</button>
+        <button class="harmony-btn" onclick="setHarmony('triadic')">Triadic</button>
+        <button class="harmony-btn" onclick="setHarmony('tetradic')">Tetradic</button>
+      </div>
+      <div id="harmony-swatches" style="margin-top:1.5rem;"></div>
+      <div id="harmony-desc" style="margin-top:1.5rem; font-size:0.85rem; color:rgba(250,250,245,0.65); line-height:1.7; max-width:380px;"></div>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem;" class="grid-3">
+    <div class="concept-card">
+      <h3>Monochromatic</h3>
+      <p>One hue, multiple shades and tints. Clean, cohesive, conservative. Easiest to get right. Great for beginners.</p>
+      <span class="tag tag-green">Best for: Minimal brands</span>
+    </div>
+    <div class="concept-card">
+      <h3>Complementary</h3>
+      <p>Opposite colors on the wheel. Maximum contrast. One dominates, one accents. Great for CTAs and alerts.</p>
+      <span class="tag tag-yellow">Best for: Energy, conversion</span>
+    </div>
+    <div class="concept-card">
+      <h3>Analogous</h3>
+      <p>Neighbors on the wheel. Minimal contrast, maximum harmony. Makes everything feel calm and unified.</p>
+      <span class="tag tag-green">Best for: Backgrounds, calm UIs</span>
+    </div>
+    <div class="concept-card">
+      <h3>Triadic</h3>
+      <p>Three equally spaced colors. Dynamic and rich. Demands one dominant hue with two supporting.</p>
+      <span class="tag tag-yellow">Best for: Bold, playful brands</span>
+    </div>
+    <div class="concept-card">
+      <h3>Split-Complementary</h3>
+      <p>A base + the two colors adjacent to its complement. High contrast with less tension than full complementary.</p>
+      <span class="tag tag-green">Best for: Balanced vibrancy</span>
+    </div>
+    <div class="concept-card">
+      <h3>Tetradic</h3>
+      <p>Two complementary pairs. High reward, high risk. One must dominate. Never use all four equally.</p>
+      <span class="tag tag-red">Best for: Advanced designers only</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TINTS, SHADES, TONES -->
+<section id="shades" class="green-bg">
+  <div class="section-label">Module 04</div>
+  <h2 class="section-title">Tints, Shades <em>& Tones</em></h2>
+  <p class="section-intro">Every professional color palette is built from one or two base hues expanded into a scale. This is how Spotify, Airbnb, and every major brand creates depth without chaos.</p>
+
+  <div class="shade-row">
+    <div class="shade-row-label">Tint → add white to your color</div>
+    <div class="shade-strip">
+      <div class="shade-stop" style="background:#FF2E2E;"><span style="color:#fff;">Base</span></div>
+      <div class="shade-stop" style="background:#FF5A5A;"><span style="color:#fff;">+20%</span></div>
+      <div class="shade-stop" style="background:#FF8585;"><span style="color:#fff;">+40%</span></div>
+      <div class="shade-stop" style="background:#FFB0B0;"><span style="color:#7a0000;">+60%</span></div>
+      <div class="shade-stop" style="background:#FFDADA;"><span style="color:#7a0000;">+80%</span></div>
+      <div class="shade-stop" style="background:#FFF0F0;"><span style="color:#7a0000;">+95%</span></div>
+    </div>
+  </div>
+
+  <div class="shade-row">
+    <div class="shade-row-label">Shade → add black to your color</div>
+    <div class="shade-strip">
+      <div class="shade-stop" style="background:#FFF0F0;"><span style="color:#7a0000;">+95%</span></div>
+      <div class="shade-stop" style="background:#FF8585;"><span style="color:#fff;">Base</span></div>
+      <div class="shade-stop" style="background:#CC0000;"><span style="color:#fff;">+20%</span></div>
+      <div class="shade-stop" style="background:#990000;"><span style="color:#fff;">+40%</span></div>
+      <div class="shade-stop" style="background:#660000;"><span style="color:#fff;">+60%</span></div>
+      <div class="shade-stop" style="background:#330000;"><span style="color:#fff;">+80%</span></div>
+    </div>
+  </div>
+
+  <div class="shade-row">
+    <div class="shade-row-label">Scale — How brands build full palettes (Blue)</div>
+    <div class="shade-strip">
+      <div class="shade-stop" style="background:#E6F0FF;"><span style="color:#0a2a6e;">50</span></div>
+      <div class="shade-stop" style="background:#BAD5FF;"><span style="color:#0a2a6e;">100</span></div>
+      <div class="shade-stop" style="background:#7DB5F5;"><span style="color:#0a2a6e;">200</span></div>
+      <div class="shade-stop" style="background:#4A96E8;"><span style="color:#fff;">300</span></div>
+      <div class="shade-stop" style="background:#1A72D6;"><span style="color:#fff;">400</span></div>
+      <div class="shade-stop" style="background:#0E56A8;"><span style="color:#fff;">500</span></div>
+      <div class="shade-stop" style="background:#083D7C;"><span style="color:#fff;">600</span></div>
+      <div class="shade-stop" style="background:#042551;"><span style="color:#fff;">700</span></div>
+      <div class="shade-stop" style="background:#020F26;"><span style="color:#fff;">800</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem;" class="grid-3">
+    <div class="concept-card">
+      <h3>Tint (+White)</h3>
+      <p>Makes colors lighter and more pastel. Great for backgrounds. Low saturation = feels premium and clean.</p>
+    </div>
+    <div class="concept-card">
+      <h3>Shade (+Black)</h3>
+      <p>Makes colors darker and richer. Good for text-on-color and depth. Too much black = muddy and lifeless.</p>
+    </div>
+    <div class="concept-card">
+      <h3>Tone (+Gray)</h3>
+      <p>Mutes the color without making it lighter or darker. Creates sophisticated, desaturated palettes common in luxury branding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: 60-30-10 -->
+<section id="rules" class="yellow-bg">
+  <div class="section-label">Module 05</div>
+  <h2 class="section-title">The <em>60–30–10</em> Rule</h2>
+  <p class="section-intro">This single rule will save every color disaster you've ever made. Use it on every design.</p>
+
+  <div class="rule-viz" style="margin-bottom:2rem;">
+    <div class="rule-block" style="flex:6; background:#F0EFE6; color:#1a1a14;">
+      <span class="pct">60%</span>
+      <span class="role">Dominant Background</span>
+    </div>
+    <div class="rule-block" style="flex:3; background:#0D3B2E; color:#fff;">
+      <span class="pct">30%</span>
+      <span class="role">Secondary / Brand Anchor</span>
+    </div>
+    <div class="rule-block" style="flex:1; background:#D12B2B; color:#fff; min-width:80px;">
+      <span class="pct">10%</span>
+      <span class="role">Accent</span>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="concept-card">
+      <h3 style="color:var(--dark);">60% — The Stage</h3>
+      <p style="color:#3a3a30;">Neutral background. Sets the emotional tone. Gives elements room to breathe. Covers the most real estate. Usually white, cream, or dark.</p>
+    </div>
+    <div class="concept-card">
+      <h3 style="color:var(--dark);">30% — The Structure</h3>
+      <p style="color:#3a3a30;">Your brand anchor color. Creates contrast. Highlights structural elements like headers, sidebars, and cards. This is how Airbnb uses pinkish-red.</p>
+    </div>
+    <div class="concept-card">
+      <h3 style="color:var(--dark);">10% — The CTA</h3>
+      <p style="color:#3a3a30;">High-contrast magic color. ONLY for calls-to-action, alerts, and critical buttons. If everything is accent color, nothing is. Protect this 10%.</p>
+    </div>
+  </div>
+
+  <!-- CASE STUDIES -->
+  <div style="margin-top:3rem;">
+    <h3 style="font-family:'Oswald',sans-serif; font-size:1.2rem; font-weight:600; text-transform:uppercase; color:var(--dark); margin-bottom:1.5rem; letter-spacing:1px;">Real Brand Case Studies</h3>
+    <div class="grid-3">
+      <div class="concept-card" style="background:rgba(0,0,0,0.06);">
+        <div style="display:flex; gap:0.4rem; margin-bottom:1rem;">
+          <div style="width:24px;height:24px;border-radius:50%;background:#191414;"></div>
+          <div style="width:24px;height:24px;border-radius:50%;background:#333333;"></div>
+          <div style="width:24px;height:24px;border-radius:50%;background:#1DB954;"></div>
+        </div>
+        <h3 style="color:var(--dark);">Spotify</h3>
+        <p style="color:#3a3a30;"><strong>60%</strong> — Near-black background<br><strong>30%</strong> — Dark gray panels<br><strong>10%</strong> — Neon green for play controls only</p>
+      </div>
+      <div class="concept-card" style="background:rgba(0,0,0,0.06);">
+        <div style="display:flex; gap:0.4rem; margin-bottom:1rem;">
+          <div style="width:24px;height:24px;border-radius:50%;background:#FFFFFF; border:1px solid #ddd;"></div>
+          <div style="width:24px;height:24px;border-radius:50%;background:#DDDDDD;"></div>
+          <div style="width:24px;height:24px;border-radius:50%;background:#FF385C;"></div>
+        </div>
+        <h3 style="color:var(--dark);">Airbnb</h3>
+        <p style="color:#3a3a30;"><strong>60%</strong> — Pure white everywhere<br><strong>30%</strong> — Light grays for structure<br><strong>10%</strong> — Coral-red only on Book button</p>
+      </div>
+      <div class="concept-card" style="background:rgba(0,0,0,0.06);">
+        <div style="display:flex; gap:0.4rem; margin-bottom:1rem;">
+          <div style="width:24px;height:24px;border-radius:50%;background:#4A154B;"></div>
+          <div style="width:24px;height:24px;border-radius:50%;background:#2C0B2E;"></div>
+          <div style="width:24px;height:24px;border-radius:50%;background:#E01E5A;"></div>
+        </div>
+        <h3 style="color:var(--dark);">Slack</h3>
+        <p style="color:#3a3a30;"><strong>60%</strong> — Deep purple sidebar<br><strong>30%</strong> — Darker purple for channels<br><strong>10%</strong> — Red/yellow dots for status</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: GRADIENTS -->
+<section id="gradients">
+  <div class="section-label">Module 06</div>
+  <h2 class="section-title">Gradients — <em>When & How</em></h2>
+  <p class="section-intro">Gradients are powerful, but most beginners use them wrong. Here's when they work, when they don't, and how to create them properly.</p>
+
+  <div class="gradient-gallery">
+    <div class="gradient-card">
+      <div class="gradient-preview" style="background:linear-gradient(135deg,#1A5EA3,#2E9E5C);"></div>
+      <div class="gradient-info">
+        <h4>Analogous Gradient</h4>
+        <p>Neighboring hues blended together. Always safe, always harmonious. Never clashes.</p>
+        <span class="tag tag-green">Safe to use</span>
+      </div>
+    </div>
+    <div class="gradient-card">
+      <div class="gradient-preview" style="background:linear-gradient(135deg,#D12B2B,#F5C518);"></div>
+      <div class="gradient-info">
+        <h4>Complementary Gradient</h4>
+        <p>Opposite hues. Dynamic and energetic. The mid-point can get muddy — watch for it.</p>
+        <span class="tag tag-yellow">Use carefully</span>
+      </div>
+    </div>
+    <div class="gradient-card">
+      <div class="gradient-preview" style="background:linear-gradient(180deg,#141410,#1E3A2A);"></div>
+      <div class="gradient-info">
+        <h4>Dark-to-Dark</h4>
+        <p>Subtle depth. Works well for hero backgrounds. Adds dimension without distraction.</p>
+        <span class="tag tag-green">Elegant choice</span>
+      </div>
+    </div>
+    <div class="gradient-card">
+      <div class="gradient-preview" style="background:linear-gradient(135deg,#FF00FF,#00FFFF,#FF0000);"></div>
+      <div class="gradient-info">
+        <h4>Neon-on-Neon</h4>
+        <p>Maximum clashing vibrancy. Causes eye strain. Destroys hierarchy. Looks dated quickly.</p>
+        <span class="tag tag-red">Avoid this</span>
+      </div>
+    </div>
+    <div class="gradient-card">
+      <div class="gradient-preview" style="background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%), url('') #2E7D46;"></div>
+      <div class="gradient-info">
+        <h4>Overlay Gradient</h4>
+        <p>Dark fade over a photo or color block. Used for text legibility on images. A professional essential.</p>
+        <span class="tag tag-green">Essential tool</span>
+      </div>
+    </div>
+    <div class="gradient-card">
+      <div class="gradient-preview" style="background:linear-gradient(135deg,#F5C518 0%,#C8922A 50%,#D12B2B 100%);"></div>
+      <div class="gradient-info">
+        <h4>Brand Gradient</h4>
+        <p>Built from your brand palette. 2–3 colors max. Creates warmth and identity. Used for hero sections.</p>
+        <span class="tag tag-yellow">Plan before use</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-highlight" style="margin-top:2rem;">
+    <h4>The Gradient Rules</h4>
+    <p>1. Pick colors that share a hue relationship (analogous or same family) · 2. Never go through more than 2 hue families · 3. The middle of a gradient is where disasters happen — always check it · 4. Gradients should add depth, not create noise · 5. When in doubt: dark to slightly-different-dark always looks good.</p>
+  </div>
+
+  <!-- COLOR MIXER -->
+  <h3 style="font-family:'Oswald',sans-serif; font-size:1.2rem; font-weight:600; text-transform:uppercase; color:var(--yellow); margin:2.5rem 0 1rem; letter-spacing:1px;">🎨 Build Your Own Gradient</h3>
+  <div style="max-width:480px;">
+    <div class="color-mixer-row">
+      <span class="color-picker-label">Color A</span>
+      <input class="color-picker-input" type="color" id="mix-a" value="#1A5EA3">
+      <span class="color-picker-label">Color B</span>
+      <input class="color-picker-input" type="color" id="mix-b" value="#F5C518">
+    </div>
+    <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem;">
+      <span style="font-size:0.8rem; color:rgba(250,250,245,0.6);">Direction</span>
+      <select id="mix-dir" style="background:var(--dark2); color:var(--white); border:1px solid rgba(255,255,255,0.15); padding:0.3rem 0.7rem; border-radius:4px; font-size:0.8rem;">
+        <option value="to right">Horizontal →</option>
+        <option value="135deg">Diagonal ↗</option>
+        <option value="to bottom">Vertical ↓</option>
+      </select>
+    </div>
+    <div id="mixer-result">YOUR GRADIENT</div>
+    <p id="mixer-css" style="font-family:monospace; font-size:0.7rem; color:rgba(250,250,245,0.4); margin-top:0.5rem;"></p>
+  </div>
+</section>
+
+<!-- SECTION 7: GOOD VS BAD -->
+<section id="good-bad" class="light">
+  <div class="section-label">Module 07</div>
+  <h2 class="section-title">Good Color <em>vs Bad Color</em></h2>
+  <p class="section-intro" style="color:#3a3a30;">This is where we audit real design decisions. Same content — completely different results based on color choices.</p>
+
+  <!-- PAIR 1: Contrast -->
+  <h3 style="font-family:'Oswald',sans-serif; font-size:1rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--dark-green); margin-bottom:1rem;">01 — Text Contrast (Readability)</h3>
+  <div class="compare-pair">
+    <div class="compare-side bad">
+      <div class="compare-header">✕ Bad</div>
+      <div class="compare-content" style="background:#FFEB99; min-height:100px; display:flex; align-items:center; justify-content:center;">
+        <p style="color:#FFC107; font-weight:700; font-size:1.2rem;">Join Our Event Today</p>
+      </div>
+      <div class="compare-content"><p style="font-size:0.82rem; color:#4a4a3e;">Yellow text on yellow background. No contrast. Completely unreadable. Fails WCAG standards.</p></div>
+    </div>
+    <div class="compare-side good">
+      <div class="compare-header">✓ Good</div>
+      <div class="compare-content" style="background:#0D3B2E; min-height:100px; display:flex; align-items:center; justify-content:center;">
+        <p style="color:#F5C518; font-weight:700; font-size:1.2rem;">Join Our Event Today</p>
+      </div>
+      <div class="compare-content"><p style="font-size:0.82rem; color:#4a4a3e;">Dark green background + yellow text. High contrast. Instantly readable. Matches brand palette.</p></div>
+    </div>
+  </div>
+
+  <!-- PAIR 2: Too many colors -->
+  <h3 style="font-family:'Oswald',sans-serif; font-size:1rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--dark-green); margin-bottom:1rem;">02 — Too Many Colors vs Controlled Palette</h3>
+  <div class="compare-pair">
+    <div class="compare-side bad">
+      <div class="compare-header">✕ Bad — 7 colors fighting</div>
+      <div class="compare-content" style="min-height:120px; padding:1rem;">
+        <div style="background:#FF0000; padding:0.3rem 0.6rem; margin-bottom:0.5rem; border-radius:3px;"><p style="color:#FFFF00; font-weight:bold; font-size:0.85rem;">CHURCH EVENT 2026</p></div>
+        <p style="color:#00FF00; font-size:0.8rem; font-weight:bold;">Saturday, April 12</p>
+        <p style="color:#FF00FF; font-size:0.75rem;">Civic Centre, Lagos</p>
+        <p style="color:#FF6600; font-size:0.7rem;">Register Now</p>
+        <p style="color:#0066FF; font-size:0.65rem;">Free Admission · All Welcome</p>
+      </div>
+      <div class="compare-content"><p style="font-size:0.82rem; color:#4a4a3e;">7 colors, 5 competing focal points. No hierarchy. Eye doesn't know where to go. Looks cheap.</p></div>
+    </div>
+    <div class="compare-side good">
+      <div class="compare-header">✓ Good — 3 colors, one palette</div>
+      <div class="compare-content" style="background:#0D3B2E; min-height:120px; padding:1rem;">
+        <p style="color:#F5C518; font-family:'Oswald',sans-serif; font-size:1.3rem; font-weight:700; line-height:1.1;">CHURCH EVENT 2026</p>
+        <p style="color:rgba(250,250,245,0.85); font-size:0.8rem; margin-top:0.4rem;">Saturday, April 12 · Civic Centre, Lagos</p>
+        <div style="display:inline-block; background:#F5C518; color:#0D3B2E; padding:0.3rem 0.8rem; border-radius:3px; margin-top:0.6rem; font-size:0.75rem; font-weight:700;">REGISTER NOW →</div>
+      </div>
+      <div class="compare-content"><p style="font-size:0.82rem; color:#4a4a3e;">3 colors only. Clear hierarchy. One clear CTA. Reads instantly. Looks professional and intentional.</p></div>
+    </div>
+  </div>
+
+  <!-- PAIR 3: Vibrancy Clash -->
+  <h3 style="font-family:'Oswald',sans-serif; font-size:1rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--dark-green); margin-bottom:1rem;">03 — Vibrancy Clash vs Controlled Contrast</h3>
+  <div class="compare-pair">
+    <div class="compare-side bad">
+      <div class="compare-header">✕ Bad — Two neons fighting</div>
+      <div class="compare-content" style="background:#00FF41; min-height:80px; display:flex; align-items:center; justify-content:center;">
+        <p style="color:#FF00FF; font-weight:900; font-size:1.3rem;">SALE 50% OFF</p>
+      </div>
+      <div class="compare-content"><p style="font-size:0.82rem; color:#4a4a3e;">Neon green + neon magenta = visual torture. Eyes fight to process it. Looks amateurish.</p></div>
+    </div>
+    <div class="compare-side good">
+      <div class="compare-header">✓ Good — One saturated on neutral</div>
+      <div class="compare-content" style="background:#141410; min-height:80px; display:flex; align-items:center; justify-content:center;">
+        <p style="color:#F5C518; font-weight:900; font-size:1.3rem;">SALE 50% OFF</p>
+      </div>
+      <div class="compare-content"><p style="font-size:0.82rem; color:#4a4a3e;">Dark neutral background + one saturated color. The accent pops without causing eye strain.</p></div>
+    </div>
+  </div>
+
+  <!-- WCAG Accessibility -->
+  <h3 style="font-family:'Oswald',sans-serif; font-size:1rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--dark-green); margin-bottom:1rem; margin-top:2.5rem;">04 — Accessibility: Never Rely on Color Alone</h3>
+  <div class="compare-pair">
+    <div class="compare-side bad">
+      <div class="compare-header">✕ Bad</div>
+      <div class="compare-content">
+        <div style="border:2px solid #D12B2B; border-radius:6px; padding:0.75rem; margin-bottom:0.5rem;">
+          <p style="font-size:0.9rem;">Password</p>
+        </div>
+        <p style="font-size:0.78rem; color:#4a4a3e;">Red border only — color-blind users see a normal field. No icon, no label, no other signal.</p>
+      </div>
+    </div>
+    <div class="compare-side good">
+      <div class="compare-header">✓ Good</div>
+      <div class="compare-content">
+        <div style="border:2px solid #D12B2B; border-radius:6px; padding:0.75rem; margin-bottom:0.4rem; display:flex; justify-content:space-between; align-items:center;">
+          <p style="font-size:0.9rem;">Password</p>
+          <span style="color:#D12B2B;">⚠</span>
+        </div>
+        <p style="font-size:0.82rem; font-weight:600; color:#D12B2B;">Incorrect password.</p>
+        <p style="font-size:0.78rem; color:#4a4a3e; margin-top:0.3rem;">Red border + icon + text label. Communicates error to everyone, regardless of color vision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: GAMES -->
+<section id="games">
+  <div class="section-label">Module 08</div>
+  <h2 class="section-title">Games to <em>Train</em> Your Eye</h2>
+  <p class="section-intro">Your color sense is a muscle. These free tools will train it fast. Play them daily. Seriously.</p>
+
+  <div class="grid-3">
+    <a href="https://color.adobe.com/create/color-wheel" target="_blank" class="game-card">
+      <h3>Adobe Color Wheel</h3>
+      <p>Build and explore color harmonies interactively. Extract palettes from images. The industry standard free tool.</p>
+      <span class="game-tag">Free Tool</span>
+    </a>
+    <a href="https://www.ncoolour.com" target="_blank" class="game-card">
+      <h3>Noolour</h3>
+      <p>Daily color challenges. Guess the missing color in a palette. Builds your ability to see subtle differences.</p>
+      <span class="game-tag">Daily Game</span>
+    </a>
+    <a href="https://colornames.org" target="_blank" class="game-card">
+      <h3>Color Names</h3>
+      <p>Name every color. Strengthens your vocabulary and your ability to identify hue, saturation, and value quickly.</p>
+      <span class="game-tag">Training</span>
+    </a>
+    <a href="https://www.colormind.io" target="_blank" class="game-card">
+      <h3>Colormind</h3>
+      <p>AI palette generator that learns from real design. Generate endless palettes and study how they work together.</p>
+      <span class="game-tag">AI Tool</span>
+    </a>
+    <a href="https://coolors.co/generate" target="_blank" class="game-card">
+      <h3>Coolors Generator</h3>
+      <p>Hit spacebar to generate palettes. Lock colors you love, swap ones you don't. Fast, addictive, essential.</p>
+      <span class="game-tag">Generator</span>
+    </a>
+    <a href="https://www.colorthis.com" target="_blank" class="game-card">
+      <h3>Paletton</h3>
+      <p>Classic color wheel that shows you exact harmony relationships. Educational and practical at the same time.</p>
+      <span class="game-tag">Free Tool</span>
+    </a>
+  </div>
+
+  <div class="rule-highlight" style="margin-top:2rem;">
+    <h4>Weekly Challenge for Students</h4>
+    <p>Every Monday: generate 5 palettes on Coolors, screenshot the one you love most, and post why you chose it. After 4 weeks, look back at what patterns emerge. You'll discover your instinctive taste — and then learn to override it when the brief demands something different.</p>
+  </div>
+</section>
+
+<!-- SECTION 9: QUIZ -->
+<section id="quiz" class="green-bg">
+  <div class="section-label">Module 09</div>
+  <h2 class="section-title">Quick <em>Quiz</em></h2>
+  <p class="section-intro">Let's see what stuck. 6 questions. Be honest with yourself.</p>
+
+  <div class="quiz-box">
+    <div id="quiz-score"></div>
+    <p id="quiz-question"></p>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div id="quiz-feedback"></div>
+    <button id="next-btn" onclick="nextQuestion()">NEXT QUESTION →</button>
+  </div>
+
+  <!-- ASSIGNMENTS -->
+  <div style="margin-top:4rem;">
+    <div class="section-label">Assignment</div>
+    <h3 style="font-family:'Oswald',sans-serif; font-size:1.8rem; font-weight:700; text-transform:uppercase; margin-bottom:1.5rem;">Your Color Exercises</h3>
+    <div class="assignment-box">
+      <h3>Exercise 1 — Palette Audit</h3>
+      <ul>
+        <li>Find 3 Nigerian brand designs (flyer, IG post, website)</li>
+        <li>Identify every color used in each design</li>
+        <li>Does it follow 60-30-10? What would you change?</li>
+        <li>What emotion does the color palette create?</li>
+      </ul>
+    </div>
+    <div class="assignment-box">
+      <h3>Exercise 2 — Build Your Brand Palette</h3>
+      <ul>
+        <li>Pick ONE hero color that represents your brand personality</li>
+        <li>Generate a 9-stop scale (50 to 900) using Coolors or Figma</li>
+        <li>Apply the 60-30-10 rule to a mock event poster</li>
+        <li>No more than 3 colors total. One font family only.</li>
+      </ul>
+    </div>
+    <div class="assignment-box">
+      <h3>Exercise 3 — Accessibility Check</h3>
+      <ul>
+        <li>Take one of your existing designs</li>
+        <li>Convert it to grayscale (desaturate in Canva or Photoshop)</li>
+        <li>Does it still communicate clearly? Can you still read everything?</li>
+        <li>If no: fix it. Add icons, labels, or adjust contrast.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="f-logo">GIDIBABS STUDIO</div>
+    <p style="margin-top:0.3rem;">Visual Thinking & Design Fundamentals · Phase 1 · Color Module</p>
+  </div>
+  <p>Next Week → Layout, Grid & Restraint</p>
+</footer>
+
+<script>
+  // HSB → HEX
+  function hsbToRgb(h, s, b) {
+    s /= 100; b /= 100;
+    const k = n => (n + h / 60) % 6;
+    const f = n => b - b * s * Math.max(0, Math.min(k(n), 4 - k(n), 1));
+    return [Math.round(f(5)*255), Math.round(f(3)*255), Math.round(f(1)*255)];
+  }
+  function rgbToHex(r,g,b) {
+    return '#' + [r,g,b].map(x => x.toString(16).padStart(2,'0')).join('');
+  }
+
+  const hueSlider = document.getElementById('hue-slider');
+  const satSlider = document.getElementById('sat-slider');
+  const valSlider = document.getElementById('val-slider');
+  const colorBox = document.getElementById('color-preview-box');
+  const colorHex = document.getElementById('color-preview-hex');
+
+  function updateHSB() {
+    const h = +hueSlider.value, s = +satSlider.value, v = +valSlider.value;
+    document.getElementById('hue-val').textContent = h + '°';
+    document.getElementById('sat-val').textContent = s + '%';
+    document.getElementById('val-val').textContent = v + '%';
+    const [r,g,b] = hsbToRgb(h,s,v);
+    const hex = rgbToHex(r,g,b);
+    colorBox.style.background = hex;
+    const brightness = (r*299 + g*587 + b*114) / 1000;
+    colorHex.style.color = brightness > 128 ? '#141410' : '#FAFAF5';
+    colorHex.textContent = hex.toUpperCase() + '   (H:'+h+'° S:'+s+'% V:'+v+'%)';
+  }
+  [hueSlider, satSlider, valSlider].forEach(el => el.addEventListener('input', updateHSB));
+  updateHSB();
+
+  // COLOR WHEEL
+  const canvas = document.getElementById('wheel-canvas');
+  const ctx = canvas.getContext('2d');
+  let baseHue = 210;
+  let activeHarmony = 'mono';
+
+  function drawWheel() {
+    const cx = 140, cy = 140, r = 130, innerR = 50;
+    ctx.clearRect(0,0,280,280);
+    for (let a = 0; a < 360; a++) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, (a-1)*Math.PI/180, (a+1)*Math.PI/180);
+      ctx.closePath();
+      const grad = ctx.createRadialGradient(cx,cy,innerR,cx,cy,r);
+      grad.addColorStop(0,'hsl('+a+',0%,85%)');
+      grad.addColorStop(1,'hsl('+a+',100%,45%)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(cx,cy,innerR,0,Math.PI*2);
+    ctx.fillStyle = '#1E1E18';
+    ctx.fill();
+  }
+
+  function drawIndicator(hue, label, size=10) {
+    const cx=140, cy=140, r=100;
+    const angle = (hue - 90) * Math.PI / 180;
+    const x = cx + r * Math.cos(angle);
+    const y = cy + r * Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI*2);
+    ctx.fillStyle = 'hsl('+hue+',80%,50%)';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
+  }
+
+  const harmonyDescs = {
+    mono: 'One hue, multiple values. Clean and cohesive. Easiest to master — great for minimalist brands.',
+    analogous: 'Neighbors on the wheel. Harmonious and calm. Great for backgrounds and unobtrusive UIs.',
+    complementary: 'Opposites. Maximum tension and contrast. One dominates as background, the other pops as accent.',
+    split: 'A base + the two colors beside its complement. High contrast but softer than full complementary.',
+    triadic: 'Three equally spaced hues. Rich and dynamic. Requires one to dominate and two to support.',
+    tetradic: 'Two complementary pairs. Hardest to balance. One hue must dominate — no equal partners.'
+  };
+
+  function getHarmonies(hue, type) {
+    const h = hue % 360;
+    switch(type) {
+      case 'mono': return [h, h, h, h].map((base,i) => base);
+      case 'analogous': return [h, (h+30)%360, (h-30+360)%360];
+      case 'complementary': return [h, (h+180)%360];
+      case 'split': return [h, (h+150)%360, (h+210)%360];
+      case 'triadic': return [h, (h+120)%360, (h+240)%360];
+      case 'tetradic': return [h, (h+90)%360, (h+180)%360, (h+270)%360];
+      default: return [h];
+    }
+  }
+
+  function renderHarmony() {
+    drawWheel();
+    const hues = getHarmonies(baseHue, activeHarmony);
+    hues.forEach((h,i) => drawIndicator(h, i===0?'Base':'', i===0?12:8));
+    const swatches = document.getElementById('harmony-swatches');
+    const sats = activeHarmony === 'mono' ? [80,60,40,20] : [75,75,75,75];
+    const vals = activeHarmony === 'mono' ? [60,70,85,95] : [60,60,60,60];
+    const displayHues = activeHarmony === 'mono' ? [baseHue,baseHue,baseHue,baseHue] : hues;
+    swatches.innerHTML = '';
+    displayHues.forEach((h,i) => {
+      const [r,g,b] = hsbToRgb(h, sats[i]||75, vals[i]||65);
+      const hex = rgbToHex(r,g,b);
+      swatches.innerHTML += `<div style="position:relative; margin-bottom:1.5rem;">
+        <div style="width:52px;height:52px;border-radius:6px;background:${hex};border:2px solid rgba(255,255,255,0.15);"></div>
+        <span style="position:absolute;bottom:-20px;left:0;font-size:0.6rem;color:rgba(250,250,245,0.5);white-space:nowrap;">${hex.toUpperCase()}</span>
+      </div>`;
+    });
+    document.getElementById('harmony-desc').textContent = harmonyDescs[activeHarmony];
+  }
+
+  function setHarmony(type) {
+    activeHarmony = type;
+    document.querySelectorAll('.harmony-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    renderHarmony();
+  }
+
+  canvas.addEventListener('click', function(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left - 140;
+    const y = e.clientY - rect.top - 140;
+    const dist = Math.sqrt(x*x+y*y);
+    if (dist > 45 && dist < 135) {
+      baseHue = (Math.atan2(y,x) * 180 / Math.PI + 90 + 360) % 360;
+      renderHarmony();
+    }
+  });
+  renderHarmony();
+
+  // GRADIENT MIXER
+  function updateMixer() {
+    const a = document.getElementById('mix-a').value;
+    const b = document.getElementById('mix-b').value;
+    const dir = document.getElementById('mix-dir').value;
+    const result = document.getElementById('mixer-result');
+    const css = `linear-gradient(${dir}, ${a}, ${b})`;
+    result.style.background = css;
+    const bright = parseInt(a.substr(1,2),16) > 100 ? '#141410' : '#FAFAF5';
+    result.style.color = bright;
+    document.getElementById('mixer-css').textContent = `background: ${css};`;
+  }
+  ['mix-a','mix-b','mix-dir'].forEach(id => document.getElementById(id).addEventListener('input', updateMixer));
+  updateMixer();
+
+  // QUIZ
+  const questions = [
+    { q: "What does Hue refer to in color?", opts: ["The brightness of a color","The pure color family (red, blue, green…)","How much white is added","The print model used"], ans: 1, exp: "Hue is the pure identity of the color — which color family it belongs to." },
+    { q: "In the 60-30-10 rule, what gets the 10%?", opts: ["Main background","Secondary brand color","High-contrast accent for CTAs","Typography color"], ans: 2, exp: "The 10% is reserved ONLY for your highest-contrast accent — buttons, alerts, key CTAs. Never waste it." },
+    { q: "Which color harmony uses colors directly across from each other on the wheel?", opts: ["Analogous","Monochromatic","Complementary","Triadic"], ans: 2, exp: "Complementary colors are opposites on the wheel — maximum contrast, highest visual tension." },
+    { q: "You design a poster for print. What color mode should you deliver?", opts: ["RGB","CMYK","HSB","Hex"], ans: 1, exp: "Print uses CMYK (ink-based, subtractive). RGB is for screens. Always convert before sending to press." },
+    { q: "What is a 'tint' of a color?", opts: ["Adding black to darken it","Adding gray to mute it","Adding white to lighten it","Increasing saturation"], ans: 2, exp: "Tint = adding white. Shade = adding black. Tone = adding gray. These are your palette expansion tools." },
+    { q: "Which of these is a BAD color design mistake?", opts: ["Using 60-30-10 distribution","Centering all text","Checking WCAG contrast ratios","Limiting to 2-3 hues"], ans: 1, exp: "Centering everything kills visual hierarchy — your eye doesn't know where to go first. Align intentionally." }
+  ];
+
+  let qIndex = 0, score = 0, answered = false;
+
+  function loadQuestion() {
+    answered = false;
+    const q = questions[qIndex];
+    document.getElementById('quiz-question').textContent = (qIndex+1) + ' of ' + questions.length + ' — ' + q.q;
+    document.getElementById('quiz-feedback').textContent = '';
+    document.getElementById('next-btn').style.display = 'none';
+    document.getElementById('quiz-score').textContent = '';
+    const opts = document.getElementById('quiz-options');
+    opts.innerHTML = '';
+    q.opts.forEach((opt,i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(i, btn);
+      opts.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(i, btn) {
+    if (answered) return;
+    answered = true;
+    const q = questions[qIndex];
+    const allBtns = document.querySelectorAll('.quiz-opt');
+    allBtns.forEach((b,idx) => {
+      if (idx === q.ans) b.classList.add('correct');
+    });
+    if (i === q.ans) {
+      score++;
+      document.getElementById('quiz-feedback').textContent = '✓ Correct! ' + q.exp;
+      document.getElementById('quiz-feedback').style.color = '#2E9E5C';
+    } else {
+      btn.classList.add('wrong');
+      document.getElementById('quiz-feedback').textContent = '✕ Not quite. ' + q.exp;
+      document.getElementById('quiz-feedback').style.color = '#D12B2B';
+    }
+    document.getElementById('next-btn').style.display = 'block';
+    if (qIndex === questions.length - 1) {
+      document.getElementById('next-btn').textContent = 'SEE MY SCORE →';
+    }
+  }
+
+  function nextQuestion() {
+    qIndex++;
+    if (qIndex < questions.length) {
+      loadQuestion();
+    } else {
+      const pct = Math.round(score / questions.length * 100);
+      document.getElementById('quiz-question').textContent = 'You scored ' + score + ' out of ' + questions.length;
+      document.getElementById('quiz-options').innerHTML = '';
+      document.getElementById('quiz-feedback').textContent = pct >= 80 ? 'Excellent! Your color instincts are sharp.' : pct >= 50 ? 'Good start — review the sections you missed and try again.' : 'Go back through the modules. Color theory takes repetition.';
+      document.getElementById('quiz-feedback').style.color = 'rgba(250,250,245,0.7)';
+      document.getElementById('next-btn').style.display = 'none';
+      document.getElementById('quiz-score').textContent = pct + '%';
+    }
+  }
+
+  loadQuestion();
+</script>
+</body>
+</html>
